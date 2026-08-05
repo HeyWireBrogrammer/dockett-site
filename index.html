@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <title>DockeTT — Coming soon</title>
-  <meta name="description" content="DockeTT is the independent record of every AI agent action — cryptographically attested, regulator-ready, cross-platform. Coming soon." />
+  <title>DockeTT · Design partner access</title>
+  <meta name="description" content="DockeTT is the independent record of every AI agent action: cryptographically attested, regulator-ready, cross-platform. Request access to the design partner program." />
 
   <!-- Open Graph -->
-  <meta property="og:title" content="DockeTT — Coming soon" />
+  <meta property="og:title" content="DockeTT · Design partner access" />
   <meta property="og:description" content="Trust and transparency for the AI agent era." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://dockett.ai/" />
@@ -21,16 +21,19 @@
   <!-- Fonts: Inter (UI/wordmark) + Source Serif 4 (editorial subhead) — Design System §4.1 -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Source+Serif+4:ital,wght@1,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,wght@1,400&display=swap" rel="stylesheet" />
 
   <style>
     /* DockeTT Design System v1.0 — canonical tokens (§3.1) */
     :root {
       --color-navy: #0B1E3F;
       --color-signal: #3B82F6;
+      --color-signal-dark: #1B5FD9;
+      --color-danger: #E0594A;
       --color-paper: #FAFAF7;
-      --color-slate-500: #8FA3C9;   /* secondary text on Navy */
+      --color-slate-500: #8FA3C9;
       --ring: rgba(255, 255, 255, 0.08);
+      --ring-strong: rgba(255, 255, 255, 0.20);
       --surface-faint: rgba(255, 255, 255, 0.04);
 
       --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -42,14 +45,13 @@
 
     body {
       font-family: var(--font-sans);
-      /* Flat Docket Navy — no gradient (Design System §12.2) */
-      background: var(--color-navy);
+      background: var(--color-navy);   /* flat navy — no gradient (§12.2) */
       color: var(--color-paper);
       display: flex;
       align-items: center;
       justify-content: center;
-      min-height: 100vh;
-      padding: 24px;
+      min-height: 100dvh;
+      padding: 48px 24px;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
@@ -59,101 +61,97 @@
       text-align: center;
       width: 100%;
       max-width: 520px;
-      /* Subtle entrance — opacity + translate only, no glow/shadow */
       animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
-    /* Seal mark — §2.2 geometry, dark colorway (§2.4) */
-    .seal {
-      width: 72px;
-      height: 72px;
-      display: block;
-      margin: 0 auto 32px;
-    }
+    /* Seal — §2.2 geometry, dark colorway (§2.4) */
+    .seal { width: 68px; height: 68px; display: block; margin: 0 auto 28px; }
 
     /* Wordmark — §2.1: Docke (500) + TT (700), tracking -0.04em */
     .wordmark {
       font-weight: 500;
-      font-size: clamp(40px, 9vw, 68px);
+      font-size: clamp(38px, 8.5vw, 62px);
       letter-spacing: -0.04em;
       line-height: 1;
       color: var(--color-paper);
-      margin-bottom: 28px;
+      margin-bottom: 24px;
     }
-    /* The TT carries a Signal Blue crossbar accent above it (§2.1) */
-    .wordmark .tt {
-      font-weight: 700;
-      position: relative;
-      display: inline-block;
-      padding-top: 0.2em;
-    }
+    .wordmark .tt { font-weight: 700; position: relative; display: inline-block; padding-top: 0.2em; }
     .wordmark .tt::before {
-      content: "";
-      position: absolute;
-      top: 0.04em;
-      left: 0;
-      right: 0;
-      height: 0.06em;          /* ~6% of cap height */
-      background: var(--color-signal);
-      border-radius: 0.5px;
+      content: ""; position: absolute; top: 0.04em; left: 0; right: 0;
+      height: 0.06em; background: var(--color-signal); border-radius: 0.5px;
     }
 
-    /* Status pill — §6.2 badge, adapted for Navy surface */
+    /* Status pill — §6.2 */
     .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 12px;
-      font-weight: 500;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--color-paper);
-      background: var(--surface-faint);
-      border: 1px solid var(--ring);
-      border-radius: 999px;
-      padding: 8px 16px;
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 12px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--color-paper); background: var(--surface-faint);
+      border: 1px solid var(--ring); border-radius: 999px; padding: 8px 16px;
     }
-    /* Signal Blue attestation dot — static, no pulse/glow (§12.2) */
-    .dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--color-signal);
-    }
+    .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--color-signal); }
 
-    /* Tagline — editorial serif subhead (§4.3), sentence case (§4.4) */
+    /* Tagline — editorial serif subhead (§4.3), sentence case */
     .tag {
-      margin-top: 24px;
-      font-family: var(--font-serif);
-      font-style: italic;
-      font-size: clamp(18px, 4.5vw, 22px);
-      line-height: 1.4;
+      margin-top: 22px;
+      font-family: var(--font-serif); font-style: italic;
+      font-size: clamp(18px, 4.5vw, 22px); line-height: 1.4;
       color: var(--color-slate-500);
+      text-wrap: balance;
     }
 
-    footer {
-      position: fixed;
-      bottom: 20px;
-      left: 0;
-      right: 0;
-      text-align: center;
-      font-size: 12px;
-      color: var(--color-slate-500);
+    /* Request-access form */
+    .req { margin-top: 40px; display: flex; flex-direction: column; gap: 12px; text-align: left; }
+    .req .flabel { font-size: 13px; font-weight: 600; color: var(--color-paper); }
+    .req .row { display: flex; gap: 10px; }
+    .req input[type="email"] {
+      flex: 1 1 auto; min-width: 0;
+      background: var(--surface-faint); color: var(--color-paper);
+      border: 1px solid var(--ring-strong); border-radius: 8px;
+      padding: 12px 14px; font-size: 15px; font-family: inherit;
     }
+    .req input::placeholder { color: var(--color-slate-500); }
+    .req input:focus-visible {
+      outline: none; border-color: var(--color-signal);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
+    }
+    .req input.is-error { border-color: var(--color-danger); }
+    .req input.is-error:focus-visible { box-shadow: 0 0 0 3px rgba(224, 89, 74, 0.28); }
+    .req button {
+      flex: none; cursor: pointer; font-family: inherit; font-size: 15px; font-weight: 600;
+      background: var(--color-signal); color: var(--color-paper);
+      border: 1px solid var(--color-signal); border-radius: 8px; padding: 12px 20px;
+      transition: background .14s ease, transform .05s ease;
+    }
+    .req button:hover { background: var(--color-signal-dark); border-color: var(--color-signal-dark); }
+    .req button:active { transform: translateY(1px); }
+    .req button:disabled { opacity: 0.6; cursor: default; }
+    .req button:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.35); }
+    .req .err { display: none; font-size: 12.5px; line-height: 1.45; color: var(--color-danger); }
+    .req .err.show { display: block; }
+    .req .fine { font-size: 12.5px; color: var(--color-slate-500); margin-top: 2px; line-height: 1.5; }
+    /* Honeypot — kept out of view and away from assistive tech + tab order */
+    .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
-    @keyframes rise {
-      from { opacity: 0; transform: translateY(14px); }
-      to   { opacity: 1; transform: translateY(0); }
+    .done {
+      margin-top: 40px; text-align: left;
+      border: 1px solid var(--ring); border-left: 3px solid var(--color-signal);
+      border-radius: 8px; background: var(--surface-faint); padding: 18px 20px;
     }
+    .done h2 { font-size: 16px; font-weight: 650; color: var(--color-paper); margin-bottom: 6px; }
+    .done p { font-size: 14px; line-height: 1.55; color: var(--color-slate-500); }
+    .done .who { color: var(--color-paper); }
+    [hidden] { display: none !important; }
 
-    @media (prefers-reduced-motion: reduce) {
-      .wrap { animation: none; }
-    }
+    footer { margin-top: 56px; text-align: center; font-size: 12px; color: var(--color-slate-500); }
+
+    @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .wrap { animation: none; } }
+    @media (max-width: 480px) { .req .row { flex-direction: column; } .req button { width: 100%; } }
   </style>
 </head>
 <body>
   <main class="wrap">
-    <!-- Seal mark, dark colorway: Paper square, Navy double-T, Signal attestation dot -->
     <svg class="seal" viewBox="0 0 100 100" role="img" aria-label="DockeTT seal">
       <rect x="0"  y="0"  width="100" height="100" rx="14"  fill="#FAFAF7" />
       <rect x="18" y="26" width="64"  height="11"  rx="1.5" fill="#0B1E3F" />
@@ -164,13 +162,86 @@
 
     <h1 class="wordmark">Docke<span class="tt">TT</span></h1>
 
-    <p class="badge"><span class="dot" aria-hidden="true"></span> Coming soon</p>
+    <p class="badge"><span class="dot" aria-hidden="true"></span> Design partner program</p>
 
     <p class="tag">Trust and transparency for the AI agent era.</p>
+
+    <!--
+      FORM ENDPOINT -> Attio CRM via a Cloudflare Worker.
+      Replace the action URL below with your deployed Worker URL
+      (e.g. https://dockett-access.YOUR-SUBDOMAIN.workers.dev). The Worker
+      (see the dockett-attio-worker project) upserts a Person in Attio and
+      keeps the Attio API key server-side. The page reads {ok:true} back.
+    -->
+    <form id="reqForm" class="req" action="https://dockett-access.dockett-attio-worker.workers.dev" method="POST" novalidate>
+      <label class="flabel" for="email">Request access to become a design partner</label>
+      <div class="row">
+        <input id="email" type="email" name="email" placeholder="you@company.com" autocomplete="email" required aria-label="Email" aria-describedby="emailErr" />
+        <button type="submit" id="submitBtn">Request access</button>
+      </div>
+      <div class="hp" aria-hidden="true">
+        <label>Leave this field empty<input type="text" name="_gotcha" tabindex="-1" autocomplete="off" /></label>
+      </div>
+      <input type="hidden" name="_subject" value="New DockeTT design partner request" />
+      <p class="err" id="emailErr" role="alert"></p>
+      <p class="fine">We review every request. Approved design partners are emailed an access code.</p>
+    </form>
+
+    <div id="confirm" class="done" hidden role="status" aria-live="polite">
+      <h2>Request received.</h2>
+      <p>We'll review it and email your access code to <span class="who" id="who"></span>.</p>
+    </div>
+
+    <footer>&copy; <span id="yr"></span> DockeTT, Inc. All rights reserved.</footer>
   </main>
 
-  <footer>&copy; <span id="yr"></span> DockeTT, Inc. All rights reserved.</footer>
+  <script>
+    document.getElementById('yr').textContent = new Date().getFullYear();
+    (function () {
+      var form = document.getElementById('reqForm');
+      var confirmEl = document.getElementById('confirm');
+      var email = document.getElementById('email');
+      var who = document.getElementById('who');
+      var errEl = document.getElementById('emailErr');
+      var btn = document.getElementById('submitBtn');
 
-  <script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
+      function validFormat(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
+      function showError(msg) {
+        errEl.textContent = msg; errEl.classList.add('show');
+        email.classList.add('is-error'); email.setAttribute('aria-invalid', 'true'); email.focus();
+      }
+      function clearError() {
+        errEl.classList.remove('show'); errEl.textContent = '';
+        email.classList.remove('is-error'); email.removeAttribute('aria-invalid');
+      }
+      email.addEventListener('input', clearError);
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var v = email.value.trim();
+        if (!validFormat(v)) { showError('Enter a valid email address.'); return; }
+        clearError();
+        btn.disabled = true; btn.textContent = 'Sending…';
+
+        fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { 'Accept': 'application/json' }
+        }).then(function (res) {
+          if (res.ok) {
+            who.textContent = v;
+            form.hidden = true;
+            confirmEl.hidden = false;
+          } else {
+            btn.disabled = false; btn.textContent = 'Request access';
+            showError('Something went wrong sending your request. Please try again, or email us directly.');
+          }
+        }).catch(function () {
+          btn.disabled = false; btn.textContent = 'Request access';
+          showError('Network error. Please try again, or email us directly.');
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
