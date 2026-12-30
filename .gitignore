@@ -1,2 +1,4 @@
 shot-*.png
 .DS_Store
+# Source documents carry counsel comments and tracked changes. Keep them out of this public repository.
+legal/source/
